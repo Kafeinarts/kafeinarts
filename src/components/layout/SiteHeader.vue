@@ -89,9 +89,6 @@
         <a :href="waUrl" target="_blank" rel="noopener noreferrer" class="header-wa" aria-label="Chat WhatsApp Kafeinarts">
           <i class="bi bi-whatsapp"></i>
         </a>
-        <router-link :to="{ name: 'order' }" class="btn-getstarted d-none d-lg-inline-flex" @click="closeMobileNav">
-          <span>Mulai Proyek</span><i class="bi bi-arrow-up-right"></i>
-        </router-link>
       </div>
     </div>
   </header>
