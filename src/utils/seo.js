@@ -20,7 +20,7 @@ import { siteData } from "@/data/siteData"
 import { getPrimaryWhatsApp, getWhatsAppTargets, buildWaUrl } from "@/utils/whatsapp"
 
 /** URL produksi. Ganti di sini + public/index.html + sitemap.xml + robots.txt */
-export const SITE_URL = "https://kafeinarts.vercel.app"
+export const SITE_URL = "https://kafeinarts.web.id"
 export const SITE_TITLE = siteData.seo.title
 
 /** Buang semua tag HTML agar aman dipakai sebagai teks schema.org */
@@ -30,7 +30,7 @@ export const stripHtml = (value = "") =>
     .replace(/\s+/g, " ")
     .trim()
 
-/** "assets/img/x.png" -> "https://kafeinarts.vercel.app/assets/img/x.png" */
+/** "assets/img/x.png" -> "https://kafeinarts.web.id/assets/img/x.png" */
 export const absoluteUrl = (path = "") =>
   `${SITE_URL}/${String(path).replace(/^\/+/, "")}`
 
@@ -397,6 +397,46 @@ export function syncSeoForRoute(overrides = {}) {
   const description = overrides.description || siteData.seo.description
 
   document.title = title
+
+  const setMeta = (name, value) => {
+    if (!value) return
+    let el = document.querySelector(`meta[name="${name}"]`)
+    if (!el) {
+      el = document.createElement("meta")
+      el.setAttribute("name", name)
+      document.head.appendChild(el)
+    }
+    el.setAttribute("content", value)
+  }
+  setMeta("description", overrides.description)
+  setMeta("keywords", overrides.keywords)
+
+  // Open Graph / Twitter mengikuti judul & deskripsi halaman aktif.
+  const setMetaProperty = (property, value) => {
+    if (!value) return
+    let el = document.querySelector(`meta[property="${property}"]`)
+    if (!el) {
+      el = document.createElement("meta")
+      el.setAttribute("property", property)
+      document.head.appendChild(el)
+    }
+    el.setAttribute("content", value)
+  }
+  setMetaProperty("og:title", overrides.title || SITE_TITLE)
+  setMetaProperty("og:description", overrides.description)
+  setMetaProperty("og:url", canonicalUrl)
+  if (overrides.image) {
+    const image = absoluteUrl(overrides.image)
+    setMetaProperty("og:image", image)
+    let tw = document.querySelector('meta[name="twitter:image"]')
+    if (!tw) {
+      tw = document.createElement("meta")
+      tw.setAttribute("name", "twitter:image")
+      document.head.appendChild(tw)
+    }
+    tw.setAttribute("content", image)
+    setMetaProperty("og:image:alt", overrides.imageAlt || overrides.title || SITE_TITLE)
+  }
 
   let link = document.querySelector('link[rel="canonical"]')
   if (!link) {

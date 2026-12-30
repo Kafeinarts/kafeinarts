@@ -36,6 +36,7 @@
       "home": "Beranda",
       "about": "Tentang Kami",
       "services": "Layanan",
+      "websiteService": "Jasa Pembuatan Website",
       "products": "Produk",
       "order": "Order Sistem",
       "appDeveloper": "Jasa Pengembang App",
@@ -115,6 +116,38 @@
     "seoDescription": "Pertanyaan yang sering diajukan seputar layanan Kafeinarts.",
     "noAnswer": "Tidak menemukan jawaban yang Anda cari?",
     "askUs": "Tanyakan Langsung ke Kami",
+    "eyebrow": "Pusat Bantuan",
+    "heading": "Temukan Jawaban Anda",
+    "intro": "Cari topik yang ingin Anda ketahui, atau jelajahi pertanyaan yang paling sering diajukan klien kami.",
+    "findAnswers": "Cari Jawaban",
+    "contactUs": "Konsultasikan Sekarang",
+    "searchPlaceholder": "Cari pertanyaan — mis. timeline, maintenance, teknologi...",
+    "searchLabel": "Cari pertanyaan",
+    "clearSearch": "Hapus pencarian",
+    "resultCount": "Menampilkan {count} dari {total} pertanyaan",
+    "emptyTitle": "Tidak ada hasil untuk \"{query}\"",
+    "emptyDesc": "Coba kata kunci lain, atau langsung tanyakan kepada tim kami.",
+    "emptyReset": "Reset pencarian",
+    "quickTopics": "Topik Cepat",
+    "supportTitle": "Masih butuh bantuan?",
+    "supportDesc": "Tim kami siap menjelaskan lebih detail dan membantu memetakan kebutuhan Anda.",
+    "chatWa": "Chat WhatsApp",
+    "sendMessage": "Kirim Pesan",
+    "responseTime": "Respon di jam kerja",
+    "responseValue": "< 1 jam",
+    "freeConsult": "Konsultasi gratis",
+    "ctaTitle": "Belum menemukan jawaban yang Anda cari?",
+    "ctaDesc": "Ceritakan kebutuhan Anda — kami bantu dari analisis hingga estimasi yang jelas.",
+    "ctaPrimary": "Tanyakan Langsung",
+    "ctaSecondary": "Lihat Layanan",
+    "waMessage": "Halo Kafeinarts, saya ingin bertanya seputar layanan Anda.",
+    "categories": {
+      "services": "Layanan",
+      "process": "Proses",
+      "tech": "Teknologi",
+      "support": "Dukungan",
+      "start": "Kerja Sama"
+    },
     "items": [
       {
         "q": "Layanan digital apa saja yang disediakan oleh Kafeinarts?",
@@ -134,7 +167,7 @@
       },
       {
         "q": "Bagaimana langkah pertama untuk memulai kerja sama?",
-        "a": "Sangat mudah! Anda cukup menghubungi kami melalui form kontak atau tombol order. Kita akan menjadwalkan diskusi santai untuk memahami kendala, target, dan kebutuhan bisnis Anda. Setelah itu, kami akan menyusun draf proposal yang mencakup solusi teknis serta estimasi investasi yang dibutuhkan."
+        "a": "Sangat mudah! Anda cukup mengKonsultasikan Sekarang melalui form kontak atau tombol order. Kita akan menjadwalkan diskusi santai untuk memahami kendala, target, dan kebutuhan bisnis Anda. Setelah itu, kami akan menyusun draf proposal yang mencakup solusi teknis serta estimasi investasi yang dibutuhkan."
       }
     ]
   },

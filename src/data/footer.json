@@ -11,8 +11,8 @@
       "Depok, Jawa Barat",
       "Indonesia"
     ],
-    "phone": "+62 858-1704-8266",
-    "email": "halo@kafeinarts.com"
+    "phone": "+62 812-1555-3731",
+    "email": "kafeinartsstudio@gmail.com"
   },
   "links": {
     "useful": [
@@ -35,6 +35,13 @@
         "i18nKey": "footer.link.services",
         "to": {
           "name": "services"
+        }
+      },
+      {
+        "label": "Jasa Pembuatan Website",
+        "i18nKey": "footer.link.websiteService",
+        "to": {
+          "name": "website-service-depok"
         }
       },
       {

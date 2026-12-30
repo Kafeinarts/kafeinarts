@@ -1,25 +1,55 @@
 <template>
   <!-- ProductCard: kartu produk di katalog (reusable) -->
   <router-link :to="productRoute" class="product-card-link text-decoration-none">
-    <article class="product-card h-100">
-      <div class="product-card-icon" :style="{ background: product.color }">
-        <i class="bi" :class="product.icon"></i>
+    <article class="product-card h-100" :style="{ '--product-accent': product.color }">
+      <!-- Cover: warna produk + ikon besar sebagai aksen, ikon utama menimpa body -->
+      <div class="product-card-cover">
+        <span class="product-card-orbit" aria-hidden="true"></span>
+        <i class="bi product-card-watermark" :class="product.icon" aria-hidden="true"></i>
+
+        <div class="product-card-badges">
+          <span class="product-card-category">{{ categoryLabel }}</span>
+          <span v-if="hasDemo" class="product-card-demo">
+            <i class="bi bi-play-circle-fill"></i>Demo
+          </span>
+        </div>
       </div>
-      <h3>{{ product.name }}</h3>
-      <p class="product-card-tagline">{{ product.tagline }}</p>
-      <p class="product-card-desc">{{ product.desc }}</p>
-      <!-- Harga sengaja tidak ditampilkan — disepakati setelah diskusi scope. -->
-      <p class="product-card-price-note">
-        <i class="bi bi-chat-dots"></i>Harga menyesuaikan scope project
-      </p>
-      <span class="product-card-cta">
-        Lihat Detail <i class="bi bi-arrow-right"></i>
-      </span>
+
+      <div class="product-card-body">
+        <span class="product-card-icon" aria-hidden="true">
+          <i class="bi" :class="product.icon"></i>
+        </span>
+
+        <h3>{{ product.name }}</h3>
+        <p class="product-card-tagline">{{ product.tagline }}</p>
+        <p class="product-card-desc">{{ product.desc }}</p>
+
+        <ul v-if="highlights.length" class="product-card-highlights" aria-label="Sorotan produk">
+          <li v-for="item in highlights" :key="item">
+            <i class="bi bi-check2"></i>{{ item }}
+          </li>
+        </ul>
+
+        <!-- Harga sengaja tidak ditampilkan — disepakati setelah diskusi scope. -->
+        <div class="product-card-footer">
+          <p class="product-card-price-note">
+            <i class="bi bi-chat-dots"></i>Harga sesuai scope
+          </p>
+          <span class="product-card-cta">
+            Detail <i class="bi bi-arrow-up-right"></i>
+          </span>
+        </div>
+      </div>
     </article>
   </router-link>
 </template>
 
 <script>
+const CATEGORY_LABELS = {
+  system: "Sistem & Aplikasi",
+  website: "Website",
+}
+
 export default {
   name: "ProductCard",
   props: {
@@ -28,6 +58,16 @@ export default {
   computed: {
     productRoute() {
       return { name: `product-${this.product.slug}` }
+    },
+    categoryLabel() {
+      return CATEGORY_LABELS[this.product.category] || "Produk Digital"
+    },
+    hasDemo() {
+      return Boolean(this.product.is_demo && this.product.url_demo)
+    },
+    highlights() {
+      const items = (this.product.hero && this.product.hero.highlights) || []
+      return items.slice(0, 3)
     },
   },
 }

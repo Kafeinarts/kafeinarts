@@ -4,4 +4,4 @@ Allow: /
 # Seluruh halaman (Tentang, Layanan, Produk, Kontak, Order, dan detail
 # produk) terbuka untuk crawler. Sitemap memuat daftar lengkapnya.
 
-Sitemap: https://kafeinarts.vercel.app/sitemap.xml
+Sitemap: https://kafeinarts.web.id/sitemap.xml

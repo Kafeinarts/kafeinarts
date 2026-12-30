@@ -122,15 +122,23 @@ const router = createRouter({
  * dipakai ProductCard, navbar, dan section produk terkait.
  */
 export function registerProductRoutes() {
-  productsState.items.forEach((product) => {
+  // Satu komponen generik untuk semua produk → produk baru dari admin
+  // langsung punya halaman tanpa perlu membuat folder Vue baru.
+  const detailComponent = () => import("../views/products/ProductDetailRoute.vue")
+  getProductSlugs().forEach((slug) => {
+    const product = getProductBySlug(slug)
     router.addRoute({
-      path: `/products/${product.slug}`,
-      name: `product-${product.slug}`,
-      component: () => import(`../views/products/${product.slug}/index.vue`),
+      path: `/products/${slug}`,
+      name: `product-${slug}`,
+      component: detailComponent,
+      // Route ini statis (bukan /products/:slug), jadi slug tidak ada di
+      // $route.params. Kirim lewat props agar ProductDetailRoute bisa
+      // mengambil produk yang benar dari store.
+      props: { slug },
       meta: {
-        title: `${product.name} — ${seo.name}`,
-        description: product.desc,
-        path: `/products/${product.slug}`,
+        title: `${product ? product.name : slug} — ${seo.name}`,
+        description: product ? product.desc : "",
+        path: `/products/${slug}`,
       },
     });
   });
@@ -138,9 +146,11 @@ export function registerProductRoutes() {
 
 // SEO: selaraskan <title> & <link rel="canonical"> setiap kali route berubah.
 router.afterEach((to) => {
+  if (to.meta.layout === "admin") return
   syncSeoForRoute({
     title: to.meta.title,
     description: to.meta.description,
+    keywords: to.meta.keywords,
     path: to.meta.path,
   });
 });
