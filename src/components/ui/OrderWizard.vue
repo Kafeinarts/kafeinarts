@@ -546,7 +546,7 @@ export default {
 }
 
 .order-filter-btn {
-  border-radius: 50px;
+  border-radius: 0;
   padding: 7px 16px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -558,7 +558,7 @@ export default {
   gap: 12px;
   padding: 14px 16px;
   border: 1.5px solid color-mix(in srgb, var(--default-color), transparent 82%);
-  border-radius: 12px;
+  border-radius: 0;
   cursor: pointer;
   height: 100%;
   transition: border-color 0.25s ease, background 0.25s ease;
@@ -580,7 +580,7 @@ export default {
 .order-option-icon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;

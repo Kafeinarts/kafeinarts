@@ -101,7 +101,7 @@ export default {
 
 <style scoped>
 .filter-btn {
-  border-radius: 50px;
+  border-radius: 0;
   padding: 8px 20px;
   font-weight: 600;
   font-size: 0.88rem;

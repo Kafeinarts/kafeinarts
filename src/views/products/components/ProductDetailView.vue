@@ -511,7 +511,7 @@ export default {
   padding: 130px 0 64px;
   background:
     radial-gradient(ellipse at top left, color-mix(in srgb, var(--accent-color), transparent 86%), transparent 55%),
-    radial-gradient(ellipse at bottom right, rgba(61, 123, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse at bottom right, rgba(183, 255, 42, 0.22), transparent 58%),
     linear-gradient(180deg, #081225 0%, #05070c 100%);
   color: #fff;
 }
@@ -605,7 +605,7 @@ export default {
   position: relative;
   max-width: 460px;
   margin: 0 auto;
-  border-radius: 20px;
+  border-radius: 0;
   overflow: visible;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.3));
 }
@@ -673,7 +673,7 @@ export default {
   bottom: -150px;
   right: auto;
   left: -60px;
-  background: radial-gradient(circle, rgba(61, 123, 255, 0.24), transparent 68%);
+  background: radial-gradient(circle, rgba(183, 255, 42, 0.24), transparent 68%);
 }
 
 .info-card-icon {
@@ -695,7 +695,7 @@ export default {
 
 .product-order-card-icon {
   border-color: rgba(126, 166, 255, 0.38);
-  background: rgba(61, 123, 255, 0.16);
+  background: rgba(183, 255, 42, 0.16);
   color: #9dbcff;
 }
 
@@ -828,7 +828,7 @@ export default {
   width: 100%;
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 30px 26px;
   transition:
     transform 0.35s ease,
@@ -838,7 +838,7 @@ export default {
 
 .pricing-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 32, 93, 0.12);
+  box-shadow: 0 18px 40px rgba(183, 255, 42, 0.35);
 }
 
 .pricing-card.featured {
@@ -858,7 +858,7 @@ export default {
   letter-spacing: 0.4px;
   text-transform: uppercase;
   padding: 5px 14px;
-  border-radius: 50px;
+  border-radius: 0;
   white-space: nowrap;
 }
 
@@ -946,7 +946,7 @@ export default {
   gap: 8px;
   width: 100%;
   padding: 12px 22px;
-  border-radius: 50px;
+  border-radius: 0;
   font-family: var(--heading-font);
   font-weight: 700;
   font-size: 0.95rem;
@@ -1001,7 +1001,7 @@ export default {
   justify-content: center;
   gap: 9px;
   padding: 13px 28px;
-  border-radius: 50px;
+  border-radius: 0;
   font-family: var(--heading-font);
   font-weight: 700;
   font-size: 0.95rem;
@@ -1048,7 +1048,7 @@ export default {
   width: 100%;
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 26px 22px;
   transition:
     transform 0.35s ease,
@@ -1057,13 +1057,13 @@ export default {
 
 .product-feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 32, 93, 0.12);
+  box-shadow: 0 16px 36px rgba(183, 255, 42, 0.35);
 }
 
 .product-feature-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1120,7 +1120,7 @@ export default {
 .product-overview-panel {
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 26px;
 }
 
@@ -1129,7 +1129,7 @@ export default {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 0;
   background: color-mix(in srgb, var(--accent-color), transparent 94%);
   font-weight: 600;
   font-size: 0.92rem;
@@ -1162,7 +1162,7 @@ export default {
   width: 100%;
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 24px 20px;
   position: relative;
 }
@@ -1201,7 +1201,7 @@ export default {
   text-align: center;
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 28px 20px;
   transition:
     transform 0.35s ease,
@@ -1210,7 +1210,7 @@ export default {
 
 .usecase-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 32, 93, 0.12);
+  box-shadow: 0 16px 36px rgba(183, 255, 42, 0.35);
 }
 
 .usecase-icon i {
@@ -1241,7 +1241,7 @@ export default {
 }
 
 .product-faq-accordion .accordion-item {
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
   margin-bottom: 10px;
   background: var(--surface-color);
@@ -1261,7 +1261,7 @@ export default {
   background:
     radial-gradient(circle at 85% 15%, rgba(200, 255, 46, 0.26), transparent 42%),
     linear-gradient(135deg, #123a8f, #3d7bff);
-  border-radius: 16px;
+  border-radius: 0;
   padding: clamp(28px, 5vw, 48px);
   color: #fff;
 }
@@ -1289,7 +1289,7 @@ export default {
   width: 100%;
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 18px 20px;
   color: inherit;
   transition:
@@ -1301,13 +1301,13 @@ export default {
 .related-card:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--accent-color), transparent 70%);
-  box-shadow: 0 14px 30px rgba(0, 32, 93, 0.12);
+  box-shadow: 0 14px 30px rgba(183, 255, 42, 0.35);
 }
 
 .related-icon {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1350,7 +1350,7 @@ export default {
 
 .demo-modal-content {
   border: none;
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 32, 93, 0.28);
 }

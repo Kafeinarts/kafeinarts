@@ -128,7 +128,7 @@ export default {
 .order-flow-number {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 0; border: 2px solid #080808;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -294,7 +294,7 @@ export default {
 .team-member-card {
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
   cursor: pointer;
@@ -452,7 +452,7 @@ export default {
   max-width: 100%;
   /* Batas tinggi viewport agar foto selalu muat — rasio asli dipertahankan */
   max-height: min(62vh, 540px);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   display: block;
   user-select: none;

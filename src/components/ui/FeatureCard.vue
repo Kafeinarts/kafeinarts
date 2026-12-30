@@ -16,7 +16,7 @@ export default {
     icon: { type: String, required: true },
     title: { type: String, required: true },
     desc: { type: String, default: "" },
-    color: { type: String, default: "#3d7bff" },
+    color: { type: String, default: "#b7ff2a" },
   },
   computed: {
     iconBg() {
@@ -30,7 +30,7 @@ export default {
 .feature-card {
   background: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 26px 22px;
   transition:
     transform 0.35s ease,
@@ -45,7 +45,7 @@ export default {
 .feature-card-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;

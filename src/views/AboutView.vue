@@ -113,15 +113,15 @@ export default {
 
 <style scoped>
 .about-story {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(200, 255, 46, 0.22), transparent 45%),
-    linear-gradient(160deg, #102a5e, #3d7bff);
-  color: #fff;
-  border-radius: 16px;
+  background: #b7ff2a;
+  color: #080808;
+  border: 2px solid #b7ff2a;
+  box-shadow: 8px 8px 0 #fff;
+  border-radius: 0;
 }
 
 .about-story h3 {
-  color: #fff;
+  color: #080808;
 }
 
 .about-story .btn-primary {
@@ -139,15 +139,15 @@ export default {
 
 .timeline-card {
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border: 2px solid #f7f7f2; box-shadow: 4px 4px 0 #b7ff2a;
+  border-radius: 0;
   padding: 26px 22px;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .timeline-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 32, 93, 0.12);
+  box-shadow: 7px 7px 0 #b7ff2a;
 }
 
 .timeline-step {
@@ -156,7 +156,7 @@ export default {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 0;
   background: color-mix(in srgb, var(--accent-color), transparent 88%);
   color: var(--accent-color);
   font-weight: 700;

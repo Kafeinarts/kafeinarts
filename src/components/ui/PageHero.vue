@@ -92,11 +92,8 @@ export default {
 
 <style scoped>
 .page-hero-gradient {
-  background:
-    radial-gradient(ellipse at top left, color-mix(in srgb, var(--accent-color), transparent 86%), transparent 55%),
-    radial-gradient(ellipse at bottom right, rgba(61, 123, 255, 0.22), transparent 58%),
-    linear-gradient(180deg, #081225 0%, #05070c 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #080808;
+  border-bottom: 2px solid #b7ff2a;
 }
 
 .page-hero h1 {
@@ -122,12 +119,12 @@ export default {
 .page-hero-icon {
   width: clamp(150px, 22vw, 210px);
   height: clamp(150px, 22vw, 210px);
-  border-radius: 28px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  box-shadow: 8px 8px 0 #b7ff2a;
 }
 
 .page-hero-icon i {
@@ -139,7 +136,7 @@ export default {
   max-width: 420px;
   margin: 0 auto;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.28));
-  border-radius: 22px;
+  border-radius: 0;
   overflow: hidden;
 }
 </style>
