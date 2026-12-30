@@ -9,54 +9,11 @@ import FaqView from "../views/FaqView.vue";
 import TeamView from "../views/TeamView.vue";
 import ContactView from "../views/ContactView.vue";
 import OrderView from "../views/OrderView.vue";
-import WebsiteServiceView from "../views/WebsiteServiceView.vue";
 import { siteData } from "@/data/siteData";
-import { getProductSlugs, getProductBySlug } from "@/data/products/index.js";
+import { productsState } from "@/data/products/index.js";
 import { syncSeoForRoute } from "@/utils/seo";
 
 const seo = siteData.seo;
-
-/**
- * Landing page SEO massal: satu halaman per kota untuk menangkap pencarian
- * "jasa pembuatan website <kota>", "jasa bikin web <kota>", dll.
- */
-const landingCities = [
-  { slug: "depok", city: "Depok" },
-  { slug: "bekasi", city: "Bekasi" },
-  { slug: "bogor", city: "Bogor" },
-  { slug: "jakarta", city: "Jakarta" },
-  { slug: "karawang", city: "Karawang" },
-  { slug: "surabaya", city: "Surabaya" },
-  { slug: "malang", city: "Malang" },
-  { slug: "bandung", city: "Bandung" },
-  { slug: "semarang", city: "Semarang" },
-  { slug: "tangerang", city: "Tangerang" },
-];
-
-const makeLandingSeo = ({ slug, city }) => ({
-  city,
-  title: `Jasa Pembuatan Website ${city} — Kafeinarts`,
-  description: `Butuh jasa pembuatan website di ${city}? Kafeinarts membuat website company profile, landing page, toko online, dan sistem web custom dengan Laravel, Vue.js, React & Next.js. Konsultasi gratis, onsite & remote.`,
-  keywords: `jasa pembuatan website ${slug}, jasa pembuatan website ${city}, jasa bikin web ${slug}, jasa web ${city}, pembuatan website ${city}, web developer ${city}, jasa website ${city}, company profile ${city}, landing page ${city}`,
-  path: `/jasa-pembuatan-website-${slug}`,
-  image: "assets/img/og-image-v2.png",
-  imageAlt: `Jasa Pembuatan Website di ${city} — Kafeinarts`,
-});
-
-const landingRoutes = landingCities.map((item) => ({
-  path: `/jasa-pembuatan-website-${item.slug}`,
-  name: `website-service-${item.slug}`,
-  component: WebsiteServiceView,
-  meta: makeLandingSeo(item),
-}));
-
-/** Alias populer diarahkan ke halaman Depok (canonical tetap satu). */
-const landingAliases = [
-  "/jasa-pembuatan-website",
-  "/jasa-bikin-web",
-  "/pembuatan-website-depok",
-  "/jasa-web-depok",
-].map((path) => ({ path, redirect: { name: "website-service-depok" } }));
 
 const routes = [
   {
@@ -127,9 +84,6 @@ const routes = [
       path: "/order",
     },
   },
-  // Landing page SEO per kota + alias kata kunci populer.
-  ...landingRoutes,
-  ...landingAliases,
   // Rute lama tetap aktif — sekarang memakai wizard order yang baru.
   {
     path: "/consultation",
@@ -141,20 +95,6 @@ const routes = [
       path: "/order",
     },
   },
-  // ================= CMS / ADMIN (layout Quasar murni) =================
-  {
-    path: "/admin",
-    component: () => import("../layouts/AdminLayout.vue"),
-    meta: { layout: "admin" },
-    children: [
-      { path: "", name: "admin-dashboard", component: () => import("../views/admin/DashboardView.vue"), meta: { title: "Dashboard — Kafeinarts CMS" } },
-      { path: "content", name: "admin-content", component: () => import("../views/admin/ContentEditorView.vue"), meta: { title: "Editor Konten — Kafeinarts CMS" } },
-      { path: "products", name: "admin-products", component: () => import("../views/admin/ProductListView.vue"), meta: { title: "Produk — Kafeinarts CMS" } },
-      { path: "products/new", name: "admin-product-new", component: () => import("../views/admin/ProductEditorView.vue"), meta: { title: "Tambah Produk — Kafeinarts CMS" } },
-      { path: "products/:slug/edit", name: "admin-product-edit", component: () => import("../views/admin/ProductEditorView.vue"), meta: { title: "Edit Produk — Kafeinarts CMS" } },
-      { path: "media", name: "admin-media", component: () => import("../views/admin/MediaView.vue"), meta: { title: "Media — Kafeinarts CMS" } },
-    ],
-  },
   { path: "/about-company", redirect: { name: "about" } },
   { path: "/:pathMatch(.*)*", redirect: { name: "home" } },
 ];
@@ -162,11 +102,14 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes,
-  // Kembali ke posisi atas saat pindah halaman (anchor hash tetap dihormati)
+  // Kembali ke posisi atas saat pindah halaman (anchor hash tetap dihormati).
+  // `behavior: 'instant'` penting: CSS global memakai scroll-behavior: smooth,
+  // sehingga scroll "auto" bisa masih beranimasi saat transisi halaman
+  // mengganti tinggi dokumen dan membuat posisi akhir nyangkut di footer.
   scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) return savedPosition;
+    if (savedPosition) return { ...savedPosition, behavior: "instant" };
     if (to.hash) return { el: to.hash, behavior: "smooth" };
-    return { top: 0 };
+    return { top: 0, left: 0, behavior: "instant" };
   },
 });
 
@@ -209,8 +152,6 @@ router.afterEach((to) => {
     description: to.meta.description,
     keywords: to.meta.keywords,
     path: to.meta.path,
-    image: to.meta.image,
-    imageAlt: to.meta.imageAlt,
   });
 });
 

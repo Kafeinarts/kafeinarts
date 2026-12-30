@@ -34,7 +34,7 @@ export default {
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border-radius: 50px;
+  border-radius: 0;
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.12);
 }
@@ -47,7 +47,7 @@ export default {
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 4px 9px;
-  border-radius: 50px;
+  border-radius: 0;
   line-height: 1;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
@@ -58,7 +58,7 @@ export default {
 }
 
 .lang-btn.active {
-  background: #fff;
-  color: #00205d;
+  background: #b7ff2a;
+  color: #05070c;
 }
 </style>

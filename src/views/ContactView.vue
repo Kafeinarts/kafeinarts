@@ -126,7 +126,9 @@ export default {
   border: 0;
   width: 100%;
   height: 270px;
-  border-radius: 14px;
+  border: 2px solid #0a0a0a;
+  box-shadow: 5px 5px 0 #0a0a0a;
+  border-radius: 0;
   margin-top: 8px;
 }
 </style>

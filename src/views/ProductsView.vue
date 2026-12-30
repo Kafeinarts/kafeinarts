@@ -202,15 +202,8 @@ export default {
 }
 
 .filter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border: 1px solid transparent;
-  border-radius: 11px;
-  background: transparent;
-  color: #475569;
-  font-size: 0.82rem;
+  border-radius: 0;
+  padding: 8px 20px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;

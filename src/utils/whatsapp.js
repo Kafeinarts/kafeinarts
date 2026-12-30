@@ -10,7 +10,8 @@ import { siteData } from "@/data/siteData"
 /** Nomor WhatsApp utama perusahaan (dari contact.json). */
 export function getPrimaryWhatsApp() {
   const targets = siteData.contact.whatsapp.targets
-  const primary = targets.find((t) => t.key === siteData.contact.whatsapp.defaultTarget)
+  // Seluruh pemesanan & konfirmasi WA selalu menuju nomor utama yang ditentukan: 0858-1704-8266
+  const primary = targets.find((t) => t.wa === "6285817048266")
   return primary || targets[0]
 }
 
@@ -84,10 +85,13 @@ export function buildProductCtaMessage({ productName, intent, note }) {
  */
 export function buildWhatsAppUrl({ name, email, subject, message, targetKey }) {
   const targets = getWhatsAppTargets()
-  const target = targets.find((t) => t.key === targetKey) || targets[0]
+  // Konfirmasi tetap dikirim ke nomor utama (0858-1704-8266); label tujuan
+  // hanya dipakai sebagai informasi konteks di dalam isi pesan.
+  const target = getPrimaryWhatsApp()
+  const selected = targets.find((t) => t.key === targetKey)
 
   const text =
-    `Halo Kafeinarts *${target.label} — ${target.display}* 👋\n\n` +
+    `Halo Kafeinarts *${selected ? selected.label + " — " + selected.display : target.label + " — " + target.display}* 👋\n\n` +
     `Perkenalkan saya *${name}*\n` +
     `Email: ${email}\n\n` +
     `*Subjek:* ${subject}\n` +

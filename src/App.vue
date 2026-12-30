@@ -12,16 +12,26 @@
       <div id="preloader" v-if="loading"></div>
     </template>
 
-    <!-- /admin memakai layout Quasar murni (tanpa chrome website) -->
-    <router-view v-else />
-  </div>
+  <router-view v-slot="{ Component }">
+    <transition name="page">
+      <component :is="Component" :key="$route.fullPath" />
+    </transition>
+  </router-view>
+
+  <SiteFooter />
+
+  <ScrollTop />
+  <MobileGestures />
+
+  <!-- Preloader -->
+  <div id="preloader" v-if="loading"></div>
 </template>
 
 <script>
 import SiteHeader from "@/components/layout/SiteHeader.vue"
 import SiteFooter from "@/components/layout/SiteFooter.vue"
 import ScrollTop from "@/components/layout/ScrollTop.vue"
-import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp.vue"
+import MobileGestures from "@/components/layout/MobileGestures.vue"
 import { initAOS, refreshAosSafely } from "@/utils/aos"
 import { initSeo } from "@/utils/seo"
 
@@ -31,7 +41,7 @@ export default {
     SiteHeader,
     SiteFooter,
     ScrollTop,
-    FloatingWhatsApp,
+    MobileGestures,
   },
   data() {
     return {
@@ -62,6 +72,9 @@ export default {
     },
   },
   mounted() {
+    // Kelas halaman dipakai CSS: .index-page .header (navbar transparan)
+    // dan .index-page.scrolled .header (navbar solid). Tema `theme-neon`
+    // sudah ditaruh di <body> lewat index.html sehingga aktif sebelum mount.
     document.body.classList.add("index-page")
 
     if (this.isPublic) {
@@ -84,11 +97,18 @@ export default {
       this.loading = false
     }
 
-    // SPA: refresh posisi animasi AOS setiap pindah halaman (publik saja).
-    this.unregisterAfterEach = this.$router.afterEach(() => {
+    // SPA: refresh posisi animasi AOS setiap pindah halaman.
+    // Bersihkan sisa kunci scroll dari modal Bootstrap yang belum selesai
+    // transisinya saat user berpindah halaman (bisa membuat body stuck).
+    this.$router.afterEach(() => {
       this.$nextTick(() => {
-        this.syncBodyClass()
-        if (this.isPublic) refreshAosSafely()
+        refreshAosSafely()
+        window.setTimeout(() => {
+          document.querySelectorAll(".modal-backdrop").forEach((el) => el.remove())
+          document.body.classList.remove("modal-open", "mobile-nav-active")
+          document.body.style.removeProperty("overflow")
+          document.body.style.removeProperty("padding-right")
+        }, 450)
       })
     })
     this.syncBodyClass()
@@ -101,3 +121,28 @@ export default {
   },
 }
 </script>
+
+<style>
+/* Transisi halaman yang halus dan murah (hanya opacity + transform). */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}
+</style>

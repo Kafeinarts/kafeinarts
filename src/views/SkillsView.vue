@@ -99,27 +99,27 @@ export default {
 
 <style scoped>
 .skills-progress-bar {
-  background: linear-gradient(90deg, #00205d, #2563eb);
+  background: #b7ff2a;
   transition: width 1s ease;
 }
 
 .stack-card {
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border: 2px solid #f7f7f2; box-shadow: 4px 4px 0 #b7ff2a;
+  border-radius: 0;
   padding: 26px 22px;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .stack-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 32, 93, 0.12);
+  box-shadow: 7px 7px 0 #b7ff2a;
 }
 
 .stack-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -141,7 +141,7 @@ export default {
 .stack-badge {
   display: inline-block;
   padding: 4px 12px;
-  border-radius: 50px;
+  border-radius: 0; border: 1px solid #b7ff2a;
   font-size: 0.78rem;
   font-weight: 600;
   background: color-mix(in srgb, var(--accent-color), transparent 92%);

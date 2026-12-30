@@ -15,7 +15,7 @@
         <SectionHeading :title="services.title" :subtitle="services.subtitle" />
         <div class="row gy-4">
           <div v-for="service in services.items" :key="service.title" class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" :data-aos-delay="service.delay">
-            <FeatureCard v-bind="service" color="#00205D" />
+            <FeatureCard v-bind="service" color="#3d7bff" />
           </div>
         </div>
       </div>
@@ -82,8 +82,8 @@ export default {
 <style scoped>
 .process-card {
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border: 2px solid #f7f7f2; box-shadow: 4px 4px 0 #b7ff2a;
+  border-radius: 0;
   padding: 26px 22px;
   position: relative;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -91,13 +91,13 @@ export default {
 
 .process-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 32, 93, 0.12);
+  box-shadow: 7px 7px 0 #b7ff2a;
 }
 
 .process-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;

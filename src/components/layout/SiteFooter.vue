@@ -1,121 +1,118 @@
 <template>
-  <!-- dark-background: samakan palet dengan navbar (#00205D + teks putih) -->
-  <footer id="footer" class="footer dark-background">
-    <!-- Newsletter Section -->
+  <footer id="footer" class="footer">
+    <!-- Newsletter -->
     <div class="footer-newsletter">
       <div class="container">
-        <div class="row justify-content-center text-center">
-          <div class="col-lg-6">
+        <div class="newsletter-grid">
+          <div>
+            <span class="mono newsletter-kicker">// STAY IN THE LOOP</span>
             <h3>{{ $t('footer.newsletterTitle') }}</h3>
             <p>{{ $t('footer.newsletterDesc') }}</p>
-            <form class="php-email-form" @submit.prevent="subscribe">
-              <div class="newsletter-form" v-show="!subscribed">
-                <input
-                  v-model="email"
-                  type="email"
-                  name="email"
-                  :placeholder="$t('footer.newsletterPlaceholder')"
-                  required
-                />
-                <input type="submit" :value="$t('footer.newsletterButton')" />
-              </div>
-              <div class="loading" v-if="loading" :style="{ display: 'block' }">{{ $t('footer.loading') }}</div>
-              <div class="error-message" v-if="error" :style="{ display: 'block' }">{{ error }}</div>
-              <div class="sent-message" v-if="subscribed" :style="{ display: 'block' }">
-                {{ $t('footer.subscribeSuccess') }}
-              </div>
-            </form>
           </div>
+          <form class="php-email-form" @submit.prevent="subscribe">
+            <div class="newsletter-form" v-show="!subscribed">
+              <input
+                v-model="email"
+                type="email"
+                name="email"
+                :placeholder="$t('footer.newsletterPlaceholder')"
+                required
+              />
+              <input type="submit" :value="$t('footer.newsletterButton')" />
+            </div>
+            <div class="loading" v-if="loading" :style="{ display: 'block' }">{{ $t('footer.loading') }}</div>
+            <div class="error-message" v-if="error" :style="{ display: 'block' }">{{ error }}</div>
+            <div class="sent-message" v-if="subscribed" :style="{ display: 'block' }">
+              {{ $t('footer.subscribeSuccess') }}
+            </div>
+          </form>
         </div>
       </div>
     </div>
 
-    <!-- Main Footer Top -->
+    <!-- Main Footer -->
     <div class="container footer-top">
-      <div class="row gy-4">
-        <!-- Info Kontak -->
-        <div class="col-lg-4 col-md-6 footer-about">
-          <router-link :to="{ name: 'home' }" class="d-flex align-items-center">
-            <span class="sitename">{{ data.about.title }}</span>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <router-link :to="{ name: 'home' }" class="footer-brand">
+            <span class="footer-logo">&lt;/&gt;</span>
+            <span class="sitename">KAFEIN<span>ARTS</span></span>
           </router-link>
-          <div class="footer-contact pt-3">
+          <p class="footer-tagline mono">IT SOLUTION · WEB · SOFTWARE ENGINEERING</p>
+          <div class="footer-contact pt-2">
             <p v-for="(line, i) in data.about.address" :key="i">{{ line }}</p>
-            <p class="mt-3">
-              <strong>{{ $t('common.phone') }}</strong> <span>{{ data.about.phone }}</span>
-            </p>
+            <p class="mt-3"><strong>{{ $t('common.phone') }}</strong> <a :href="waUrl" target="_blank" rel="noopener">{{ data.about.phone }}</a></p>
             <p><strong>{{ $t('common.email') }}</strong> <span>{{ data.about.email }}</span></p>
           </div>
         </div>
 
-        <!-- Link Navigasi -->
-        <div class="col-lg-2 col-md-3 col-6 footer-links">
+        <div class="footer-links">
           <h3>{{ $t('footer.usefulLinks') }}</h3>
           <ul>
             <li v-for="link in data.links.useful" :key="link.label">
-              <i class="bi bi-chevron-right"></i>
+              <i class="bi bi-arrow-right"></i>
               <router-link :to="link.to">{{ $t(link.i18nKey || link.label) }}</router-link>
             </li>
           </ul>
         </div>
 
-        <!-- Link Produk -->
-        <div class="col-lg-2 col-md-3 col-6 footer-links">
+        <div class="footer-links">
           <h3>{{ $t('footer.ourProducts') }}</h3>
           <ul>
             <li v-for="link in data.links.services" :key="link.label">
-              <i class="bi bi-chevron-right"></i>
+              <i class="bi bi-arrow-right"></i>
               <router-link :to="link.to">{{ $t(link.i18nKey || link.label) }}</router-link>
             </li>
           </ul>
         </div>
 
-        <!-- Dukungan -->
-        <div class="col-lg-2 col-md-3 col-6 footer-links">
+        <div class="footer-links">
           <h3>{{ $t('footer.support') }}</h3>
           <ul>
             <li v-for="link in data.links.support" :key="link.label">
-              <i class="bi bi-chevron-right"></i>
+              <i class="bi bi-arrow-right"></i>
               <router-link :to="link.to">{{ $t(link.i18nKey || link.label) }}</router-link>
             </li>
           </ul>
         </div>
 
-        <!-- Sosial Media -->
-        <div class="col-lg-2 col-md-3 col-6">
+        <div>
           <h3>{{ $t('footer.followUs') }}</h3>
-          <div class="social-links d-flex flex-wrap">
-            <a
-              v-for="s in data.social"
-              :key="s.icon"
-              :href="s.href"
-              :aria-label="s.label || s.icon"
-            >
+          <div class="social-links">
+            <a v-for="s in data.social" :key="s.icon" :href="s.href" :aria-label="s.label || s.icon" target="_blank" rel="noopener">
               <i class="bi" :class="s.icon"></i>
             </a>
           </div>
+          <router-link :to="{ name: 'order' }" class="footer-cta">
+            <span>Mulai Proyek</span><i class="bi bi-arrow-up-right"></i>
+          </router-link>
         </div>
       </div>
     </div>
 
-    <!-- Copyright -->
-    <div class="container copyright text-center mt-4">
-      <p>
-        &copy; {{ data.copyright.year }} <span>{{ $t('common.copyright') }}</span>
-        <strong class="px-1 sitename">{{ data.copyright.brand }}</strong>
-        <span>{{ $t('footer.copyrightNote') }}</span>
-      </p>
+    <div class="container copyright">
+      <div class="copyright-inner">
+        <p>
+          &copy; {{ data.copyright.year }} <strong>{{ data.copyright.brand }}</strong> —
+          {{ $t('footer.copyrightNote') }}
+        </p>
+        <span class="mono">BUILT WITH CODE &amp; CAFFEINE</span>
+      </div>
     </div>
   </footer>
 </template>
 
 <script>
 import { siteData } from "@/data/siteData"
+import { getPrimaryWhatsApp, buildWaUrl } from "@/utils/whatsapp"
 
 export default {
   name: "SiteFooter",
   data() {
+    const wa = getPrimaryWhatsApp()
     return {
       data: siteData.footer,
+      waUrl: buildWaUrl(wa.wa, "Halo Kafeinarts, saya ingin menghubungi tim Anda."),
       email: "",
       loading: false,
       subscribed: false,
@@ -129,7 +126,6 @@ export default {
         this.error = this.$t("footer.invalidEmail")
         return
       }
-      // Tidak ada backend newsletter di build statis — tampilkan konfirmasi sukses.
       this.loading = true
       setTimeout(() => {
         this.loading = false
@@ -142,51 +138,73 @@ export default {
 </script>
 
 <style scoped>
-/* Footer mengikuti warna navbar: biru dongker #00205D dengan teks putih.
-   `dark-background` (main.css) sudah mengganti variabel warna; aturan di
-   bawah hanya menyesuaikan elemen yang memakai --accent-color agar tetap
-   terlihat di atas background gelap. */
-.footer {
-  background-color: #00205d;
-  color: #fff;
+.footer { background: #050505; color: #f7f7f2; }
+.footer-newsletter {
+  background: #b7ff2a; color: #080808;
+  border-bottom: 2px solid #b7ff2a; padding: 4rem 0;
+  background-image: linear-gradient(rgba(8,8,8,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(8,8,8,.07) 1px,transparent 1px);
+  background-size: 36px 36px;
 }
-
-.footer .footer-newsletter {
-  background-color: rgba(255, 255, 255, 0.05);
+.newsletter-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: end }
+.newsletter-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .14em; color: #080808 }
+.footer-newsletter h3 {
+  margin: .6rem 0 .5rem; color: #080808 !important;
+  font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 700; line-height: .95; letter-spacing: -.035em; text-transform: uppercase;
 }
-
-.footer .footer-newsletter .newsletter-form,
-.footer .footer-newsletter .newsletter-form input[type="email"] {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #fff;
+.footer-newsletter p { margin: 0; color: #080808 !important; max-width: 520px; font-size: .9rem }
+.newsletter-form { display: flex; flex-direction: column; gap: .6rem }
+.newsletter-form input[type="email"] {
+  flex: 1; padding: .9rem 1rem; background: #080808 !important; border: 2px solid #080808 !important;
+  color: #fff !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #fff; font-family: var(--font);
 }
-
-.footer .footer-newsletter .newsletter-form input[type="email"]::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+.newsletter-form input[type="submit"] {
+  padding: .9rem 1.5rem; background: #080808 !important; color: #b7ff2a !important;
+  border: 2px solid #080808 !important; border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #fff; font-family: var(--mono); font-weight: 700; text-transform: uppercase; cursor: pointer;
 }
-
-.footer .footer-newsletter .newsletter-form input[type="submit"] {
-  background: #fff;
-  color: #00205d;
+.newsletter-form input[type="submit"]:hover { background: #fff !important; color: #080808 !important }
+.footer-top { padding: 4.5rem 0 3.5rem }
+.footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem }
+.footer-brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none }
+.footer-logo {
+  display: inline-flex; align-items: center; justify-content: center; padding: .35rem .55rem;
+  background: #b7ff2a; border: 2px solid #b7ff2a; color: #080808;
+  font-family: var(--mono); font-weight: 700; font-size: .8rem;
 }
-
-.footer .footer-newsletter .newsletter-form input[type="submit"]:hover {
-  background: rgba(255, 255, 255, 0.85);
-  color: #00205d;
+.footer-brand .sitename { font-size: 1.55rem; font-weight: 700; letter-spacing: -.02em; color: #f7f7f2 !important; text-transform: uppercase }
+.footer-brand .sitename span { color: #080808; background: #b7ff2a; padding: 0 .25em; margin-left: 2px }
+.footer-tagline { font-size: .62rem; font-weight: 700; letter-spacing: .12em; color: #b7ff2a; margin: .9rem 0 1.2rem }
+.footer-contact p { color: #b8b8b0; font-size: .88rem; margin-bottom: .4rem }
+.footer-contact strong { color: #f7f7f2; display: inline-block; min-width: 68px }
+.footer-contact a { color: #b7ff2a !important; text-decoration: none; font-weight: 700 }
+.footer h3 {
+  color: #b7ff2a !important; font-family: var(--mono); font-size: .72rem;
+  font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.2rem;
 }
-
-.footer .footer-links ul i,
-.footer .footer-links ul a:hover,
-.footer .social-links a:hover {
-  color: #fff;
+.footer-links ul { list-style: none; padding: 0; margin: 0 }
+.footer-links ul li { margin-bottom: .7rem }
+.footer-links ul i { color: #b7ff2a; margin-right: .5rem; font-size: .7rem }
+.footer-links ul a { color: #e8e8e0 !important; text-decoration: none; font-size: .88rem; transition: color .15s }
+.footer-links ul a:hover { color: #b7ff2a !important }
+.social-links { display: flex; flex-wrap: wrap; gap: .6rem }
+.social-links a {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border: 2px solid #b7ff2a !important; border-radius: 0 !important; color: #b7ff2a !important;
+  transition: background .15s, color .15s, transform .15s;
 }
-
-.footer .social-links a:hover {
-  border-color: #fff;
+.social-links a:hover { background: #b7ff2a; color: #080808 !important; transform: translate(-2px,-2px) }
+.footer-cta {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem;
+  padding: .7rem 1rem; background: #b7ff2a; border: 2px solid #b7ff2a;
+  color: #080808 !important; text-decoration: none; font-family: var(--mono); font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  box-shadow: 4px 4px 0 #fff;
 }
-
-.footer .copyright {
-  border-top-color: rgba(255, 255, 255, 0.2);
-}
+.footer-cta:hover { background: #fff; border-color: #fff; transform: translate(-2px,-2px) }
+.copyright { border-top: 1px solid #2a2a2a; padding: 1.5rem 0 }
+.copyright-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem }
+.copyright p { margin: 0; color: #888; font-size: .8rem }
+.copyright strong { color: #b7ff2a }
+.copyright .mono { font-size: .62rem; font-weight: 700; letter-spacing: .12em; color: #777 }
+@media (min-width: 640px) { .newsletter-form { flex-direction: row } }
+@media (min-width: 900px) { .footer-grid { grid-template-columns: 1.6fr repeat(4, .8fr); gap: 2rem } }
 </style>

@@ -5,7 +5,7 @@
       tagline="Perpaduan energi kreatif dan keahlian teknis"
       desc="Kami membangun produk digital yang fungsional sekaligus estetis — dari arsitektur backend yang tangguh hingga antarmuka yang memanjakan mata."
       icon="bi-people"
-      icon-color="#00205D"
+      icon-color="#c8ff2e"
       cover="people"
     />
 
@@ -113,39 +113,41 @@ export default {
 
 <style scoped>
 .about-story {
-  background: linear-gradient(160deg, #00205d, #04307f);
-  color: #fff;
-  border-radius: 16px;
+  background: #b7ff2a;
+  color: #080808;
+  border: 2px solid #b7ff2a;
+  box-shadow: 8px 8px 0 #fff;
+  border-radius: 0;
 }
 
 .about-story h3 {
-  color: #fff;
+  color: #080808;
 }
 
 .about-story .btn-primary {
-  background: #fff;
-  border-color: #fff;
-  color: #00205d;
-  font-weight: 600;
+  background: #c8ff2e;
+  border-color: #c8ff2e;
+  color: #05070c;
+  font-weight: 700;
 }
 
 .about-story .btn-primary:hover {
-  background: #e8dcc6;
-  border-color: #e8dcc6;
-  color: #00205d;
+  background: #ddff75;
+  border-color: #ddff75;
+  color: #05070c;
 }
 
 .timeline-card {
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-  border-radius: 14px;
+  border: 2px solid #f7f7f2; box-shadow: 4px 4px 0 #b7ff2a;
+  border-radius: 0;
   padding: 26px 22px;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .timeline-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(0, 32, 93, 0.12);
+  box-shadow: 7px 7px 0 #b7ff2a;
 }
 
 .timeline-step {
@@ -154,7 +156,7 @@ export default {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 0;
   background: color-mix(in srgb, var(--accent-color), transparent 88%);
   color: var(--accent-color);
   font-weight: 700;

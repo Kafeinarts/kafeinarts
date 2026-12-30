@@ -372,8 +372,8 @@ export default {
   display: flex;
   flex-direction: column;
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 91%);
-  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(0, 32, 93, 0.04);
   transition:
@@ -501,8 +501,8 @@ export default {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--member-accent);
+  background: #c8ff2e;
+  color: #05070c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -668,7 +668,9 @@ export default {
    ============================================================ */
 .team-lightbox-content {
   position: relative;
-  background: linear-gradient(160deg, #00205d, #04307f);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(200, 255, 46, 0.2), transparent 45%),
+    linear-gradient(160deg, #102a5e, #3d7bff);
   border: none;
   border-radius: 18px;
   overflow: hidden;
@@ -707,7 +709,7 @@ export default {
   max-width: 100%;
   /* Batas tinggi viewport agar foto selalu muat — rasio asli dipertahankan */
   max-height: min(62vh, 540px);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   display: block;
   user-select: none;

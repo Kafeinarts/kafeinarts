@@ -350,7 +350,7 @@ export default {
   gap: 12px;
   padding: 14px 16px;
   border: 1.5px solid color-mix(in srgb, var(--default-color), transparent 82%);
-  border-radius: 12px;
+  border-radius: 0;
   cursor: pointer;
   height: 100%;
   transition: all 0.25s ease;
