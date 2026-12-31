@@ -1,19 +1,6 @@
 <template>
   <main id="main-content" class="main" tabindex="-1">
     <!-- Splash screen animasi awal -->
-    <Transition name="fade" mode="out-in">
-      <div
-        v-if="showSplash"
-        class="splash-screen"
-        @click="initFAQ"
-      >
-        <div class="splash-logo">
-          <i class="bi bi-star-fill" style="font-size: 4rem; color: #b7ff2a;"></i>
-        </div>
-        <p class="splash-subtitle">Kafeinarts Interactive</p>
-        <p class="splash-tagline">Jasa IT Solution, Web & Aplikasi</p>
-      </div>
-    </Transition>
 
     <PageHero
       :title="$t('faq.title')"
