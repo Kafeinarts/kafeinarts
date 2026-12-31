@@ -1,11 +1,20 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import './registerServiceWorker'
-import router, { registerProductRoutes } from './router'
-import store from './store'
-import i18n from './i18n'
-import { loadProducts } from './data/products/index.js'
-import './assets/css/neon-theme.css'
+import { createApp } from "vue"
+import { Quasar, Dialog, Notify } from "quasar"
+import quasarLang from "quasar/lang/id"
+import "@quasar/extras/material-icons/material-icons.css"
+import "@quasar/extras/roboto-font/roboto-font.css"
+import "quasar/dist/quasar.css"
+import "./styles/overrides.css"
+
+import App from "./App.vue"
+import "./registerServiceWorker"
+import router, { registerProductRoutes } from "./router"
+import store from "./store"
+import i18n from "./i18n"
+import { loadCms } from "./data/cmsStore"
+import { quasarComponents, quasarDirectives } from "./plugins/quasar"
+// Tema neo-brutalist dark di-import paling akhir agar menang atas reset Quasar & Arsha.
+import "./assets/css/neon-theme.css"
 
 /**
  * Konten (content.json, products.json) di-fetch dulu dari GitHub,

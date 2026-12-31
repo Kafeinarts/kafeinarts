@@ -45,6 +45,8 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 body.theme-neon{color-scheme:dark;background:var(--bg);background-image:none;color:var(--ink);}
+/* Menang atas font Open Sans !important dari overrides.css (warisan admin Quasar) */
+body.index-page{font-family:var(--font)!important}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{line-height:1.7}

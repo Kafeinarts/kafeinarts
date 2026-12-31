@@ -34,12 +34,25 @@
   "eslintConfig": {
     "root": true,
     "env": {
-      "node": true
+      "node": true,
+      "browser": true
     },
     "extends": [
       "plugin:vue/vue3-essential",
       "eslint:recommended"
     ],
+    "globals": {
+      "Quasar": true,
+      "quasarComponents": true,
+      "quasarDirectives": true,
+      "Dialog": true,
+      "Notify": true,
+      "quasarLang": true,
+      "loadCms": true,
+      "productsState": true,
+      "getProductSlugs": true,
+      "getProductBySlug": true
+    },
     "parserOptions": {
       "parser": "@babel/eslint-parser"
     },

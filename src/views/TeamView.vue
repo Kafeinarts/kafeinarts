@@ -202,7 +202,7 @@ export default {
 
     /** Aksen warna bergilir agar tiap kartu punya karakter, tetap dalam palet brand. */
     memberAccent(i) {
-      const palette = ["#00205d", "#0e7490", "#6d28d9", "#be185d"]
+      const palette = ["#b7ff2a", "#f7f7f2", "#c8ff2e", "#d9ff8a"]
       return palette[i % palette.length]
     },
 
@@ -340,9 +340,8 @@ export default {
 .team-section {
   position: relative;
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(0, 32, 93, 0.06), transparent 40%),
-    radial-gradient(ellipse at 88% 10%, rgba(190, 24, 93, 0.05), transparent 36%),
-    linear-gradient(180deg, #f8fafd 0%, #ffffff 70%);
+    repeating-linear-gradient(90deg, rgba(183, 255, 42, 0.03) 0 1px, transparent 1px 44px),
+    #080808;
 }
 
 .team-hint {
@@ -353,100 +352,79 @@ export default {
   width: fit-content;
   margin: -6px auto 26px;
   padding: 7px 14px;
-  border: 1px dashed rgba(0, 32, 93, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: #64748b;
-  font-size: 0.78rem;
-  font-weight: 600;
+  border: 2px dashed #555;
+  border-radius: 0;
+  background: #141414;
+  color: #c8c8c0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-
-.team-hint i {
-  color: #1d4ed8;
-}
+.team-hint i { color: #b7ff2a; }
 
 /* ---------- Kartu anggota ---------- */
 .team-member-card {
-  --member-accent: #00205d;
+  --member-accent: #b7ff2a;
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  background: #141414;
+  border: 2px solid #f7f7f2;
   border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(0, 32, 93, 0.04);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+  box-shadow: 5px 5px 0 #b7ff2a;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
-/* Garis aksen tipis di atas kartu */
+/* Garis aksen tebal di atas kartu */
 .team-member-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 5px;
   z-index: 3;
-  background: linear-gradient(
-    90deg,
-    var(--member-accent),
-    color-mix(in srgb, var(--member-accent), #e8dcc6 62%)
-  );
+  background: var(--member-accent);
 }
 
 .team-member-card:hover {
-  transform: translateY(-7px);
-  border-color: color-mix(in srgb, var(--member-accent), transparent 68%);
-  box-shadow: 0 22px 46px rgba(0, 32, 93, 0.16);
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #b7ff2a;
 }
-
-.team-member-card:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--member-accent), transparent 30%);
-  outline-offset: 3px;
-}
+.team-member-card:focus-visible { outline: none; }
+.team-member-card:focus-visible .team-member-card,
+.team-member-card:focus-visible { outline: 3px solid #b7ff2a; outline-offset: 3px; }
 
 /* Foto dibingkai di dalam kartu */
 .member-img {
   position: relative;
   overflow: hidden;
   margin: 12px 12px 0;
-  border-radius: 16px;
-  /* Rasio ASLI foto tim (324x504) — seluruh desain foto tampil, tanpa crop */
+  border-radius: 0;
+  border: 2px solid #080808;
   aspect-ratio: 324 / 504;
-  background: color-mix(in srgb, var(--member-accent), transparent 92%);
+  background: #0e0e0e;
 }
-
 .member-img::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 15, 45, 0.18) 0%,
-    transparent 28%,
-    transparent 58%,
-    rgba(0, 15, 45, 0.62) 100%
-  );
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 30%, transparent 58%, rgba(0, 0, 0, 0.7) 100%);
   pointer-events: none;
 }
-
 .member-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.55s ease;
+  transition: transform 0.45s ease;
 }
-
-.team-member-card:hover .member-img img {
-  transform: scale(1.045);
-}
+.team-member-card:hover .member-img img { transform: scale(1.045); }
 
 /* Nomor urut & badge bidang */
 .member-index {
@@ -456,18 +434,16 @@ export default {
   z-index: 2;
   min-width: 32px;
   padding: 4px 7px;
-  border-radius: 9px;
-  background: rgba(0, 15, 45, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-  font-family: "Jost", sans-serif;
+  border-radius: 0;
+  background: #080808;
+  border: 2px solid #f7f7f2;
+  color: #b7ff2a;
+  font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-align: center;
-  backdrop-filter: blur(6px);
 }
-
 .member-badge {
   position: absolute;
   top: 10px;
@@ -478,19 +454,18 @@ export default {
   gap: 5px;
   max-width: calc(100% - 62px);
   padding: 5px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--member-accent);
-  font-size: 0.67rem;
+  border-radius: 0;
+  background: var(--member-accent);
+  color: #080808;
+  font-family: var(--mono);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(0, 15, 45, 0.12);
+  border: 2px solid #080808;
+  box-shadow: 3px 3px 0 #080808;
 }
-
-.member-badge i {
-  font-size: 0.78rem;
-}
+.member-badge i { font-size: 0.78rem; }
 
 /* Petunjuk visual bahwa kartu bisa diklik (buka lightbox) */
 .member-zoom {
@@ -500,19 +475,20 @@ export default {
   z-index: 3;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  background: #c8ff2e;
-  color: #05070c;
+  border-radius: 0;
+  background: #b7ff2a;
+  color: #080808;
+  border: 2px solid #080808;
+  box-shadow: 3px 3px 0 #080808;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.82rem;
   opacity: 0;
   transform: scale(0.82);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
   pointer-events: none;
 }
-
 .team-member-card:hover .member-zoom,
 .team-member-card:focus-visible .member-zoom {
   opacity: 1;
@@ -529,34 +505,24 @@ export default {
   padding: 16px 56px 14px;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
-
 .team-member-card:hover .member-img .social,
-.team-member-card:focus-visible .member-img .social {
-  opacity: 1;
-  transform: none;
-}
-
+.team-member-card:focus-visible .member-img .social { opacity: 1; transform: none; }
 .member-img .social a {
   width: 33px;
   height: 33px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  color: #fff;
+  border-radius: 0;
+  background: #b7ff2a;
+  border: 2px solid #080808;
+  color: #080808;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.82rem;
-  backdrop-filter: blur(4px);
-  transition: background 0.3s ease, transform 0.3s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
-
-.member-img .social a:hover {
-  background: var(--member-accent);
-  transform: translateY(-2px);
-}
+.member-img .social a:hover { background: #f7f7f2; transform: translateY(-2px); }
 
 /* ---------- Info anggota ---------- */
 .member-info {
@@ -566,36 +532,34 @@ export default {
   padding: 17px 19px 19px;
   text-align: left;
 }
-
 .member-role {
   display: block;
   margin-bottom: 4px;
+  font-family: var(--mono);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--member-accent);
+  color: #b7ff2a;
 }
-
 .member-info h4 {
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   line-height: 1.3;
   margin-bottom: 7px;
+  color: #f7f7f2;
 }
-
 .member-info p {
-  font-size: 0.81rem;
+  font-size: 0.82rem;
   line-height: 1.58;
   margin: 0;
-  color: color-mix(in srgb, var(--default-color), transparent 10%);
+  color: #c8c8c0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
 .member-cta {
   display: inline-flex;
   align-items: center;
@@ -603,98 +567,60 @@ export default {
   gap: 8px;
   margin-top: auto;
   padding-top: 13px;
-  border-top: 1px dashed color-mix(in srgb, var(--default-color), transparent 86%);
-  font-size: 0.76rem;
+  border-top: 1px dashed #555;
+  font-family: var(--mono);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--member-accent);
+  text-transform: uppercase;
+  color: #b7ff2a;
 }
-
-.member-cta i {
-  font-size: 0.8rem;
-  transition: transform 0.3s ease;
-}
-
-.team-member-card:hover .member-cta i {
-  transform: translate(2px, -2px);
-}
+.member-cta i { font-size: 0.8rem; transition: transform 0.25s ease; }
+.team-member-card:hover .member-cta i { transform: translate(2px, -2px); }
 
 @media (min-width: 768px) {
-  .member-info h4 {
-    min-height: 2.6em;
-  }
+  .member-info h4 { min-height: 2.6em; }
 }
-
-/* Di perangkat sentuh, kontrol sosial selalu terlihat karena hover tidak ada */
 @media (hover: none) {
-  .member-img .social,
-  .member-zoom {
-    opacity: 1;
-    transform: none;
-  }
+  .member-img .social, .member-zoom { opacity: 1; transform: none; }
 }
-
 @media (max-width: 575.98px) {
-  .team-member-card {
-    border-radius: 18px;
-  }
-
-  .member-img {
-    margin: 10px 10px 0;
-    border-radius: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .team-member-card,
-  .member-img img,
-  .member-zoom,
-  .member-img .social,
-  .member-img .social a,
-  .member-cta i {
-    transition: none;
-  }
-
-  .team-member-card:hover {
-    transform: none;
-  }
-
-  .team-member-card:hover .member-img img {
-    transform: none;
-  }
+  .member-img { margin: 10px 10px 0; }
 }
 
 /* ============================================================
-   Lightbox detail anggota tim
+   Lightbox detail anggota tim (dark neo-brutalist)
    ============================================================ */
 .team-lightbox-content {
   position: relative;
-  background:
-    radial-gradient(circle at 88% 12%, rgba(200, 255, 46, 0.2), transparent 45%),
-    linear-gradient(160deg, #102a5e, #3d7bff);
-  border: none;
-  border-radius: 18px;
+  background: #111111;
+  border: 2px solid #b7ff2a;
+  box-shadow: 8px 8px 0 #f7f7f2;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 32, 93, 0.4);
 }
-
 .team-lightbox-close {
   position: absolute;
   top: 12px;
   right: 12px;
   z-index: 6;
-  filter: invert(1) grayscale(1) brightness(2);
-  opacity: 0.85;
+  background: #b7ff2a;
+  border: 2px solid #080808;
+  color: #080808;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
-
 .lightbox-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 260px;
-  background: rgba(0, 10, 35, 0.45);
+  background: #080808;
 }
-
 .lightbox-figure {
   margin: 0;
   padding: 20px 58px 44px;
@@ -702,21 +628,16 @@ export default {
   justify-content: center;
   max-width: 100%;
 }
-
 .lightbox-figure img {
   width: auto;
   height: auto;
   max-width: 100%;
-  /* Batas tinggi viewport agar foto selalu muat — rasio asli dipertahankan */
   max-height: min(62vh, 540px);
-  border-radius: 0;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  border: 2px solid #f7f7f2;
   display: block;
   user-select: none;
   -webkit-user-drag: none;
 }
-
-/* Tap zone setengah area foto: kiri = previous, kanan = next */
 .lightbox-zone {
   position: absolute;
   top: 0;
@@ -728,49 +649,27 @@ export default {
   background: transparent;
   border: none;
   padding: 0;
-  transition: background 0.25s ease;
+  transition: background 0.2s ease;
 }
-
-.lightbox-zone-prev {
-  left: 0;
-  justify-content: flex-start;
-  padding-left: 14px;
-}
-
-.lightbox-zone-next {
-  right: 0;
-  justify-content: flex-end;
-  padding-right: 14px;
-}
-
-.lightbox-zone:hover {
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.lightbox-zone:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.7);
-  outline-offset: -4px;
-}
-
+.lightbox-zone-prev { left: 0; justify-content: flex-start; padding-left: 14px; }
+.lightbox-zone-next { right: 0; justify-content: flex-end; padding-right: 14px; }
+.lightbox-zone:hover { background: rgba(183, 255, 42, 0.08); }
+.lightbox-zone:focus-visible { outline: 2px solid #b7ff2a; outline-offset: -4px; }
 .lightbox-arrow {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: background 0.25s ease, transform 0.25s ease;
+  color: #080808;
+  background: #b7ff2a;
+  border: 2px solid #080808;
+  box-shadow: 3px 3px 0 #f7f7f2;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
-
-.lightbox-zone:hover .lightbox-arrow {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.08);
-}
-
+.lightbox-zone:hover .lightbox-arrow { background: #f7f7f2; transform: scale(1.06); }
 .lightbox-counter {
   position: absolute;
   bottom: 12px;
@@ -778,102 +677,56 @@ export default {
   transform: translateX(-50%);
   z-index: 4;
   padding: 4px 13px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  border-radius: 0;
+  background: #141414;
+  border: 2px solid #b7ff2a;
+  color: #b7ff2a;
+  font-family: var(--mono);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.5px;
   pointer-events: none;
 }
-
-.lightbox-info {
-  padding: 14px 26px 26px;
-  color: #fff;
-}
-
-.lightbox-info h4 {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #fff;
-}
-
+.lightbox-info { padding: 14px 26px 26px; color: #f7f7f2; }
+.lightbox-info h4 { margin: 0; font-size: 1.15rem; font-weight: 700; color: #f7f7f2; }
 .lightbox-role {
   display: inline-block;
   margin-top: 2px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #9ec1ff;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #b7ff2a;
 }
-
 .lightbox-info p {
   margin: 10px auto 0;
   max-width: 560px;
   font-size: 0.92rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.78);
+  color: #c8c8c0;
 }
 
-/* Animasi slide mengikuti arah navigasi (next → dari kanan, prev → dari kiri) */
 @keyframes teamLightboxInNext {
-  from {
-    opacity: 0;
-    transform: translateX(38px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateX(38px); }
+  to { opacity: 1; transform: none; }
 }
-
 @keyframes teamLightboxInPrev {
-  from {
-    opacity: 0;
-    transform: translateX(-38px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateX(-38px); }
+  to { opacity: 1; transform: none; }
 }
-
-.lightbox-figure.anim-next {
-  animation: teamLightboxInNext 0.28s ease both;
-}
-
-.lightbox-figure.anim-prev {
-  animation: teamLightboxInPrev 0.28s ease both;
-}
-
+.lightbox-figure.anim-next { animation: teamLightboxInNext 0.28s ease both; }
+.lightbox-figure.anim-prev { animation: teamLightboxInPrev 0.28s ease both; }
 @media (prefers-reduced-motion: reduce) {
-  .lightbox-figure.anim-next,
-  .lightbox-figure.anim-prev {
-    animation: none;
-  }
+  .lightbox-figure.anim-next, .lightbox-figure.anim-prev { animation: none; }
+  .team-member-card, .member-img img, .member-zoom, .member-img .social, .member-cta i { transition: none; }
+  .team-member-card:hover { transform: none; }
+  .team-member-card:hover .member-img img { transform: none; }
 }
-
 @media (max-width: 575.98px) {
-  .lightbox-figure {
-    padding: 16px 48px 40px;
-  }
-
-  .lightbox-zone-prev {
-    padding-left: 8px;
-  }
-
-  .lightbox-zone-next {
-    padding-right: 8px;
-  }
-
-  .lightbox-arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 1.1rem;
-  }
-
-  .lightbox-info {
-    padding: 12px 18px 20px;
-  }
+  .lightbox-figure { padding: 16px 48px 40px; }
+  .lightbox-zone-prev { padding-left: 8px; }
+  .lightbox-zone-next { padding-right: 8px; }
+  .lightbox-arrow { width: 38px; height: 38px; font-size: 1.1rem; }
+  .lightbox-info { padding: 12px 18px 20px; }
 }
 </style>

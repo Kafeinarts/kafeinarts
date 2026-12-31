@@ -17,7 +17,7 @@
  * saat SPA berpindah rute.
  */
 import { siteData } from "@/data/siteData"
-import { getPrimaryWhatsApp, getWhatsAppTargets, buildWaUrl } from "@/utils/whatsapp"
+import { getPrimaryWhatsApp, buildWaUrl } from "@/utils/whatsapp"
 
 /** URL produksi. Ganti di sini + public/index.html + sitemap.xml + robots.txt */
 export const SITE_URL = "https://kafeinarts.web.id"
@@ -62,10 +62,9 @@ export function buildJsonLd() {
   const websiteId = `${SITE_URL}/#website`
   const imageUrl = absoluteUrl(seo.image)
   const logoUrl = absoluteUrl(seo.logo)
-  const waTargets = getWhatsAppTargets()
   const waPrimary = getPrimaryWhatsApp()
-  const waIT = (waTargets.find((t) => t.key === "staffIT") || waPrimary).wa
-  const waCS = (waTargets.find((t) => t.key === "staffCS") || waPrimary).wa
+  const waIT = waPrimary.wa
+  const waCS = waPrimary.wa
   const waText =
     "Halo Kafeinarts, saya ingin konsultasi IT solution, jasa web, atau pengembangan aplikasi."
   const waUrl = buildWaUrl(waPrimary.wa, waText)
@@ -271,6 +270,25 @@ export function buildJsonLd() {
     })),
   }
 
+  // Landing page SEO: "jasa pembuatan website depok" & variasi related search.
+  const websiteService = {
+    "@type": "Service",
+    "@id": `${SITE_URL}/#jasa-pembuatan-website-depok`,
+    name: "Jasa Pembuatan Website di Depok",
+    serviceType: "Jasa pembuatan website, jasa bikin web, pengembangan web custom",
+    description:
+      "Jasa pembuatan website company profile, landing page, toko online, dan sistem web custom di Depok, Bogor, Bekasi, Jakarta, dan seluruh Indonesia. Laravel, Vue.js, React, Next.js, MySQL, REST API, payment gateway.",
+    url: `${SITE_URL}/jasa-pembuatan-website-depok`,
+    areaServed: ["Depok", "Bogor", "Bekasi", "Jakarta", "Jawa Barat", "Indonesia"],
+    provider: { "@id": organizationId },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "IDR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/jasa-pembuatan-website-depok`,
+    },
+  }
+
   return [
     organization,
     website,
@@ -279,6 +297,7 @@ export function buildJsonLd() {
     serviceList,
     offeringList,
     productList,
+    websiteService,
   ]
 }
 
@@ -384,9 +403,9 @@ function injectRouteJsonLd({ path, title, description }) {
 }
 
 /**
- * Setel title, canonical, meta description, OG/Twitter, dan structured data
+ * Set <title>, canonical, meta description/keywords, OG/Twitter & structured data
  * sesuai route yang dibuka.
- * @param {Object} [overrides] opsional: { title, description, path }
+ * @param {Object} [overrides] opsional: { title, description, keywords, path, image, imageAlt }
  *        dipakai halaman produk/katalog untuk SEO per-halaman.
  */
 export function syncSeoForRoute(overrides = {}) {
